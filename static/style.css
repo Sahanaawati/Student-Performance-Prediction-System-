@@ -1,0 +1,181 @@
+/* --- 1. Theme Variables --- */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --input-bg: #ffffff;
+    --input-text: #000000;
+    --border-color: #ddd;
+    --accent-blue: #3498db;
+    --success-green: #27ae60;
+    --error-red: #e74c3c;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --text-color: #f4f7f6;
+    --input-bg: #3d3d3d;
+    --input-text: #ffffff;
+    --border-color: #555;
+}
+
+/* --- 2. Base Layout --- */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0;
+}
+
+.container {
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+h1 { color: var(--text-color); margin-bottom: 0.5rem; }
+p { color: #7f8c8d; margin-bottom: 1.5rem; }
+
+/* --- 3. Form Styling & Aggressive Validation --- */
+.input-group {
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--text-color); }
+
+input:not([type="range"]) {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    transition: all 0.3s ease;
+}
+
+/* EMPTY FIELD & OUT OF RANGE WARNING */
+/* This will turn red if: 
+   1. A 'required' field is empty
+   2. A number is > 100 or < 0 */
+input:not([type="range"]):invalid {
+    border: 2px solid var(--error-red) !important;
+    background-color: rgba(231, 76, 60, 0.08) !important;
+}
+
+/* VALID FIELD FOCUS */
+/* This turns green only when the data is correct AND the user is typing */
+input:not([type="range"]):valid:focus {
+    border: 2px solid var(--success-green) !important;
+    background-color: rgba(39, 174, 96, 0.05) !important;
+    outline: none;
+}
+
+/* --- 4. Result Dashboard Elements --- */
+.result-box {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(52, 152, 219, 0.1); 
+    border-radius: 12px;
+}
+
+.progress { 
+    height: 20px; 
+    border-radius: 10px; 
+    margin: 15px 0; 
+    background: rgba(0,0,0,0.1); 
+}
+
+.advice-item { 
+    text-align: left;
+    border-left: 5px solid var(--accent-blue); 
+    background: var(--card-bg); 
+    margin-bottom: 10px; 
+    padding: 12px; 
+    list-style: none; 
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-color);
+    border-left-width: 5px;
+    color: var(--text-color);
+}
+
+/* --- 5. Buttons & Interactive --- */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover { background-color: #2980b9; }
+
+#theme-toggle {
+    width: 45px;
+    padding: 5px;
+    background: none;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.btn-download { background-color: var(--success-green); margin-top: 15px; }
+.btn-download:hover { background-color: #219150; }
+
+.risk-low { color: var(--success-green); }
+.risk-medium { color: #f39c12; }
+.risk-high { color: var(--error-red); }
+
+.table { color: var(--text-color); }
+.table-light { --bs-table-bg: var(--input-bg); --bs-table-color: var(--text-color); }
+
+/* --- 6. Custom Slider Styling --- */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #dfe6e9; 
+    border-radius: 5px;
+    outline: none;
+    margin: 15px 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-blue);
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-progress {
+    background-color: var(--accent-blue);
+    height: 8px;
+    border-radius: 5px;
+}
